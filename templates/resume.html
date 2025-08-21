@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Parsing</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: beige;
+            background-image: url("{{ url_for('static', filename='finalimg.png') }}");
+        }
+
+        header {
+            background-color: rgb(33, 33, 33);
+            color: rgb(201, 201, 196);
+            padding: 1rem;
+            text-align: center;
+        }
+
+        main {
+            /* padding: 2rem;
+            max-width: 600px;
+            margin: 2rem auto;
+            background: whitesmoke;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            min-height: 400px;  */
+
+                padding-top: 3rem;
+                max-width: 600px;
+                margin: 2rem auto;
+                background: rgb(201, 201, 196);
+                box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+                border-radius: 8px;
+                min-height: 313px;
+                padding-left: 2rem;
+                padding-right: 2rem;
+                padding-bottom: 3rem;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        input[type="file"] {
+            margin-bottom: 1rem;
+        }
+
+        button {
+            background-color: rgb(33, 33, 33);
+            color: white;
+            border: none;
+            padding: 0.75rem;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: grey;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <section class="logo">
+            <img src="{{ url_for('static', filename='resumelogofinal.png') }}" alt="Logo" height="85px" >
+        </section>
+        <h1>QuickParse: Intelligent Parsing for Faster Recruitment</h1>
+    </header>
+    <main>
+        <h2>Upload Your Resume</h2>
+        <form action="/upload" method="post" enctype="multipart/form-data">
+            <label for="resume">Choose a file:</label>
+            <input type="file" id="resume" name="resume" accept=".pdf, .txt, .docx" required>
+            <button type="submit">Parse Resume</button>
+        </form>
+
+        {% if message %}
+        <p class="text-center">{{message}}</p>
+        {% endif %}
+
+        {% if predicted_category %}
+<br>
+<hr>
+<br>
+<p>Category: {{predicted_category}}</p>
+<br>
+<p>Recommended Job: {{recommended_job}}</p>
+<br>
+<h1>Extracted Information</h1>
+<p>Name: {{name}}</p>
+<p>Phone No.: {{phone}}</p>
+<p>Email: {{email}}</p>
+
+<!-- Skills Section -->
+{% if extracted_skills %}
+    <p>Skills</p>
+    <ul>
+        {% for skill in extracted_skills %}
+            <li>{{ skill }}</li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No skills found</p>
+    <br>
+{% endif %}
+
+<!-- Education Section -->
+{% if extracted_education %}
+    <h1>Education:</h1>
+    <ul>
+        {% for edu in extracted_education %}
+            <li>{{ edu }}</li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No education found</p>
+    <br>
+{% endif %}
+{% endif %}
+
+
+<!--         {% if predicted_category %}-->
+<!--        <br>-->
+<!--        <hr>-->
+<!--        <br>-->
+<!--        <p>Category: {{predicted_category}}</p>-->
+<!--        <br>-->
+<!--        <p>Recommended Job: {{recommended_job}}</p>-->
+<!--        <br>-->
+<!--        <h1>Extracted Information</h1>-->
+<!--        <p>Name: {{name}}</p>-->
+<!--        <p>Phone No.: {{phone}}</p>-->
+<!--        <p>Email: {{email}}</p>-->
+<!--        {% if extracted_skills %}-->
+<!--            <p>Skills</p>-->
+<!--            <ul>-->
+<!--                {% for skill in extracted_skills %}-->
+<!--                <li>{{skill}}</li>-->
+<!--                {% endfor %}-->
+<!--            </ul>-->
+<!--        {% else %}-->
+<!--            <p>No skills found</p>-->
+<!--        <br>-->
+<!--        {% if extracted_education %}-->
+<!--            <h1>Education: </h1>-->
+<!--            <ul>-->
+<!--                {% for edu in extracted_education%}-->
+<!--                <li>-->
+<!--                {{ edu }}-->
+<!--                </li>-->
+<!--                {% endfor %}-->
+<!--            </ul>-->
+<!--        {% else %}-->
+<!--            <p>No education found</p>-->
+<!--        <br>-->
+<!--        {% endif %}-->
+<!--        {% endif %}-->
+<!--        {% endif %}-->
+
+
+
+
+    </main>
+</body>
+
+</html>
